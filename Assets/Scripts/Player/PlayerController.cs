@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private Transform upperFirePoint;
+    [SerializeField] private Transform diagonalFirePoint;
     [SerializeField] private float fireCooldown = 0.2f;
 
     [Header("Ground Check")]
@@ -90,11 +91,18 @@ public class PlayerController : MonoBehaviour
         horizontalInput = moveInput.x;
         verticalInput = moveInput.y;
 
+        FlipDirection();
 
         // strzał
         if (shootAction.action.IsPressed() && Time.time >= nextFireTime)
         {
-            if (Mathf.Abs(horizontalInput) < 0.1f && aimAction.action.IsPressed())
+            if (aimAction.action.IsPressed() && moveAction.action.IsPressed())
+            {
+                Vector2 direction = isFacingRight ? (Vector2.up + Vector2.right) : (Vector2.up + Vector2.left);
+                Shoot(diagonalFirePoint, direction.normalized);
+                nextFireTime = Time.time + fireCooldown;
+            }
+            else if (Mathf.Abs(horizontalInput) < 0.1f && aimAction.action.IsPressed())
             {
                 Shoot(upperFirePoint, Vector2.up);
                 nextFireTime = Time.time + fireCooldown;
@@ -105,7 +113,6 @@ public class PlayerController : MonoBehaviour
             nextFireTime = Time.time + fireCooldown;     
          }
         }
-        FlipDirection();
     }
 
     private void FixedUpdate()
