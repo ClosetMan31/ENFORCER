@@ -7,7 +7,6 @@ public class Spike : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Trigger: " + other.name);
         PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
         if (health == null) return;
 
