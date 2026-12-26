@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2057011851269887102}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6539911778378274481}
   - component: {fileID: 4174034960912168106}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PlayerVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,8 +135,8 @@ GameObject:
   - component: {fileID: 7989858067705203061}
   - component: {fileID: 5566125302635996674}
   - component: {fileID: 620747542397164833}
-  - component: {fileID: 7671214669332725377}
-  m_Layer: 0
+  - component: {fileID: 1051332244764805149}
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -251,7 +251,7 @@ MonoBehaviour:
   dashSpeed: 15
   dashDuration: 0.2
   dashCooldown: 2
-  crouchSpeedMultiplier: 0.5
+  crouchSpeedMultiplier: 0.25
   crouchHeightMultiplier: 0.5
   ceilingCheck: {fileID: 378448748334367146}
   ceilingCheckRadius: 0.2
@@ -266,7 +266,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
---- !u!114 &7671214669332725377
+--- !u!114 &1051332244764805149
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -275,10 +275,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7567817193988109199}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a989c292f5275e4bba88e43e1d6c030, type: 3}
+  m_Script: {fileID: 11500000, guid: 5156eb491d12b744499965f037aee4ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 4
+  invincibilityTime: 3
+  destroyOnDeath: 0
 --- !u!1 &8092793696646760768
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +290,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2834266705546620556}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Diagonal FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -319,7 +321,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6743302464039220960}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Upper FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335,7 +337,7 @@ Transform:
   m_GameObject: {fileID: 8366141863418007598}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.3, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -350,7 +352,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 378448748334367146}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CeilingCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -381,7 +383,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7722002712535039455}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}

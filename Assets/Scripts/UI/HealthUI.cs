@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class HealthBarUI : MonoBehaviour
 {
-    [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private Health playerHealth;
     [SerializeField] private Image fillImage;
 
     private void OnEnable()
